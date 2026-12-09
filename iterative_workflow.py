@@ -178,40 +178,41 @@ graph.add_conditional_edges(
 
 app = graph.compile()
 
+if __name__ == "__main__":
+    print("=" * 55)
+    print("Welcome to the LinkedIn Post Generator")
+    print("=" * 55)
+    print("\nThis tool will draft a LinkedIn post for you, review it")
+    print("itself, and iterate until it's publish-ready.")
+    
+    print("=" * 55)
 
-print("=" * 55)
-print("Welcome to the LinkedIn Post Generator")
-print("=" * 55)
-print("\nThis tool will draft a LinkedIn post for you, review it")
-print("itself, and iterate until it's publish-ready.")
-
-print("=" * 55)
-
-topic = input("\nWhat topic do you want a LinkedIn post about?\n> ").strip()
-
-if not topic:
-    print("\nNo topic given. Exiting.")
-else:
-    print("\nStarting generation...\n")
-
-    initial_state = {
-        "topic": topic,
-        "messages": [],
-        "draft": "",
-        "review_feedback": "",
-        "is_approved": False,
-        "attempt": 0,
+    topic = input("\nWhat topic do you want a LinkedIn post about?\n> ").strip()
+    
+    if not topic:
+        print("\nNo topic given. Exiting.")
+    else:
+        print("\nStarting generation...\n")
+        
+        initial_state = {
+            "topic": topic,
+            "messages": [],
+            "draft": "",
+            "review_feedback": "",
+            "is_approved": False,
+            "attempt": 0,
     }
 
-    final_state = app.invoke(initial_state)
 
-    print("\n" + "=" * 55)
-    print("FINAL LINKEDIN POST")
-    print("=" * 55)
-    print(final_state["draft"])
-    print("=" * 55)
-    print(f"Total attempts: {final_state['attempt']}")
-    print(f"Approved: {final_state['is_approved']}")
+        final_state = app.invoke(initial_state)
+        
+        print("\n" + "=" * 55)
+        print("FINAL LINKEDIN POST")
+        print("=" * 55)
+        print(final_state["draft"])
+        print("=" * 55)
+        print(f"Total attempts: {final_state['attempt']}")
+        print(f"Approved: {final_state['is_approved']}")
 
 
 
