@@ -4,7 +4,6 @@ from langgraph.graph.message import add_messages
 from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode
 from langchain_groq import ChatGroq
-from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
 from dotenv import load_dotenv
 
@@ -21,12 +20,12 @@ tools = [search_tool]
 #llms 
 
 #writer
-writer_llm = ChatOpenAI(model= "gpt-4o-mini",temperature=0.7)
+writer_llm = ChatGroq(model= "openai/gpt-oss-120b",temperature=0.7)
 writer_llm_with_tools = writer_llm.bind_tools(tools)
 
 #reviewer
 
-reviewer_llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.2)
+reviewer_llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0.2)
 
 #state building 
 
