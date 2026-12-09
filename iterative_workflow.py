@@ -321,15 +321,12 @@ print(
     "your LinkedIn post."
 )
 
-print("=" * 55)
 
-topic = input(
-    "\nWhat topic do you want a LinkedIn post about?\n> "
-).strip()
+if __name__ == "__main__":
+    print("=" * 55)
 
-
+topic = input(...)
 if not topic:
-
     print("\nNo topic given. Exiting.")
 
 else:
